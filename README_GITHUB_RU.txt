@@ -1,0 +1,1 @@
+Инструкция по сборке APK: открой GitHub → Actions → Build Android APK → Run workflow. После завершения открой запуск и скачай artifact PS5-Kopilka-APK. Внутри будет app-debug.apk.
