@@ -37,8 +37,15 @@
                 android:layout_height="match_parent"
                 android:src="@drawable/ic_ps5_app"
                 android:scaleType="fitCenter"
-                android:contentDescription="PlayStation 5 Slim" />
+                android:contentDescription="PlayStation 5 с контроллером DualSense" />
         </FrameLayout>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Фото: Soberian / Osh33m · CC BY-SA 4.0 · Wikimedia Commons"
+            android:textColor="#718198"
+            android:textSize="9sp" />
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
