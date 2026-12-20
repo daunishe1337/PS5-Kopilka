@@ -1,0 +1,7 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widgetRoot" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" android:background="@drawable/widget_bg">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="🎮 PS5 КОПИЛКА" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="14sp" />
+<TextView android:id="@+id/widgetBalance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="8 500 ₽" android:textColor="#42B8FF" android:textStyle="bold" android:textSize="28sp" />
+<ProgressBar android:id="@+id/widgetBar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="8dp" android:layout_marginTop="12dp" android:max="100" android:progress="9" android:progressTint="#168BFF" android:progressBackgroundTint="#24344C" />
+<TextView android:id="@+id/widgetProgress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="7dp" android:text="9% накоплено" android:textColor="#FFFFFF" android:textSize="12sp" />
+<TextView android:id="@+id/widgetRemaining" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="Осталось 84 799 ₽" android:textColor="#AFC2DA" android:textSize="11sp" />
+</LinearLayout>
