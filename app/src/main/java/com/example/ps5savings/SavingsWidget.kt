@@ -44,7 +44,14 @@ class SavingsWidget : AppWidgetProvider() {
                         if (bitmap != null) {
                             ids.forEach { id ->
                                 val photoViews = RemoteViews(context.packageName, R.layout.savings_widget)
+                                photoViews.setTextViewText(R.id.widgetBalance, "${fmt.format(balance)} ₽")
+                                photoViews.setTextViewText(R.id.widgetProgress, "$percent% накоплено")
+                                photoViews.setTextViewText(R.id.widgetRemaining, "Осталось ${fmt.format((goal - balance).coerceAtLeast(0))} ₽")
+                                photoViews.setProgressBar(R.id.widgetBar, 100, percent, false)
                                 photoViews.setImageViewBitmap(R.id.widgetPs5Image, bitmap)
+                                val openIntent = Intent(context, MainActivity::class.java)
+                                val openPending = PendingIntent.getActivity(context, 0, openIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+                                photoViews.setOnClickPendingIntent(R.id.widgetRoot, openPending)
                                 manager.updateAppWidget(id, photoViews)
                             }
                         }
