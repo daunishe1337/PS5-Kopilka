@@ -5,16 +5,20 @@ import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.widget.RemoteViews
+import java.net.URL
 import java.text.NumberFormat
 import java.util.Locale
 
 class SavingsWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) { updateAll(context, manager, ids) }
     companion object {
+        private const val PHOTO_URL = "https://upload.wikimedia.org/wikipedia/commons/1/1b/PlayStation_5_and_DualSense_with_transparent_background.png"
+
         fun updateAll(context: Context, manager: AppWidgetManager, ids: IntArray) {
             val prefs = context.getSharedPreferences("savings", Context.MODE_PRIVATE)
-            val balance = prefs.getLong("balance", 8500L)
+            val balance = prefs.getLong("balance", 8545L)
             val goal = 93299L
             val percent = ((balance * 100) / goal).coerceIn(0, 100).toInt()
             val fmt = NumberFormat.getIntegerInstance(Locale("ru", "RU"))
@@ -29,6 +33,26 @@ class SavingsWidget : AppWidgetProvider() {
                 views.setOnClickPendingIntent(R.id.widgetRoot, pending)
                 manager.updateAppWidget(id, views)
             }
+            Thread {
+                try {
+                    val connection = URL(PHOTO_URL).openConnection()
+                    connection.connectTimeout = 12000
+                    connection.readTimeout = 12000
+                    connection.setRequestProperty("User-Agent", "PS5-Kopilka/1.0")
+                    connection.getInputStream().use { stream ->
+                        val bitmap = BitmapFactory.decodeStream(stream)
+                        if (bitmap != null) {
+                            ids.forEach { id ->
+                                val photoViews = RemoteViews(context.packageName, R.layout.savings_widget)
+                                photoViews.setImageViewBitmap(R.id.widgetPs5Image, bitmap)
+                                manager.updateAppWidget(id, photoViews)
+                            }
+                        }
+                    }
+                } catch (_: Exception) {
+                    // Keep the built-in PS5 icon if the photo cannot be loaded.
+                }
+            }.start()
         }
     }
 }
