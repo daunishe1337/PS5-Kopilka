@@ -75,15 +75,16 @@ class MainActivity : Activity() {
         val image = findViewById<ImageView>(R.id.ps5Image)
         Thread {
             try {
-                val connection = URL("https://www.icreatemagazine.nl/app/uploads/2024/11/ps5-console.jpg").openConnection()
-                connection.connectTimeout = 8000
-                connection.readTimeout = 8000
+                val connection = URL("https://upload.wikimedia.org/wikipedia/commons/1/1b/PlayStation_5_and_DualSense_with_transparent_background.png").openConnection()
+                connection.connectTimeout = 12000
+                connection.readTimeout = 12000
+                connection.setRequestProperty("User-Agent", "PS5-Kopilka/1.0")
                 connection.getInputStream().use { stream ->
                     val bitmap = BitmapFactory.decodeStream(stream)
                     if (bitmap != null) runOnUiThread { image.setImageBitmap(bitmap) }
                 }
             } catch (_: Exception) {
-                // Keep the clean built-in placeholder if the photo cannot be loaded.
+                // Keep the built-in PlayStation-style placeholder if the image is unavailable.
             }
         }.start()
     }
