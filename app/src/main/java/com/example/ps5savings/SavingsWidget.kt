@@ -20,7 +20,7 @@ class SavingsWidget : AppWidgetProvider() {
         fun updateAll(context: Context, manager: AppWidgetManager, ids: IntArray) {
             val prefs = context.getSharedPreferences("savings", Context.MODE_PRIVATE)
             val balance = prefs.getLong("balance", 8545L)
-            val goal = 93299L
+            val goal = 95399L
             val percent = ((balance * 100) / goal).coerceIn(0, 100).toInt()
             val fmt = NumberFormat.getIntegerInstance(Locale("ru", "RU"))
             ids.forEach { id ->
