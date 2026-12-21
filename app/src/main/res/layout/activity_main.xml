@@ -65,7 +65,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="8 500 ₽"
+                android:text="8 545 ₽"
                 android:textColor="#53B9FF"
                 android:textStyle="bold"
                 android:textSize="36sp" />
@@ -92,14 +92,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="Осталось: 84 799 ₽"
+                android:text="Осталось: 86 854 ₽"
                 android:textColor="#A9B8CC"
                 android:textSize="13sp" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="PLAYSTATION 5 SLIM · 93 299 ₽"
+                android:text="PS5 SLIM + REDRAGON HYLAS · 95 399 ₽"
                 android:textColor="#FFFFFF"
                 android:textStyle="bold"
                 android:textSize="12sp" />
