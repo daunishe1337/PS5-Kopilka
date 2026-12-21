@@ -17,7 +17,7 @@ import java.text.NumberFormat
 import java.util.Locale
 
 class MainActivity : Activity() {
-    private val goal = 93299L
+    private val goal = 95399L
     private val prefs by lazy { getSharedPreferences("savings", Context.MODE_PRIVATE) }
     private val money = NumberFormat.getIntegerInstance(Locale("ru", "RU"))
 
@@ -33,7 +33,7 @@ class MainActivity : Activity() {
         val amountInput = findViewById<EditText>(R.id.amountInput)
 
         fun refresh() {
-            val balance = prefs.getLong("balance", 8500L)
+            val balance = prefs.getLong("balance", 8545L)
             val percent = ((balance * 100) / goal).coerceIn(0, 100).toInt()
             balanceView.text = "${money.format(balance)} ₽"
             remainingView.text = "Осталось: ${money.format((goal - balance).coerceAtLeast(0))} ₽"
@@ -47,7 +47,7 @@ class MainActivity : Activity() {
             if (amount == null || amount <= 0) {
                 Toast.makeText(this, "Введи сумму больше нуля", Toast.LENGTH_SHORT).show()
             } else {
-                prefs.edit().putLong("balance", prefs.getLong("balance", 8500L) + amount).apply()
+                prefs.edit().putLong("balance", prefs.getLong("balance", 8545L) + amount).apply()
                 amountInput.text.clear()
                 refresh()
             }
